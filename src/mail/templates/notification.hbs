@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{appName}} — {{title}}</title>
+  <style>
+    body { margin: 0; background: #f8fafc; color: #0f172a; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    .container { width: 100%; padding: 24px; }
+    .card { max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; }
+    .divider { height: 4px; background: linear-gradient(90deg, #6366f1, #8b5cf6, #a855f7); }
+    .brand { text-align: center; padding: 20px 16px 8px; }
+    .brand-name { font-size: 20px; font-weight: 700; }
+    .content { padding: 24px; line-height: 1.6; }
+    .footer { padding: 16px 24px; color: #64748b; font-size: 12px; text-align: center; border-top: 1px solid #e2e8f0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="divider"></div>
+      <div class="brand">
+        <div class="brand-name">{{appName}}</div>
+      </div>
+      <div class="content">
+        <h2>{{title}}</h2>
+        <p>{{message}}</p>
+      </div>
+      <div class="footer">{{appName}}</div>
+    </div>
+  </div>
+</body>
+</html>

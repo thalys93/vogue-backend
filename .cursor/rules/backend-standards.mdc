@@ -1,0 +1,17 @@
+---
+description: Padrões globais do backend NestJS Vogue
+alwaysApply: true
+---
+
+# Backend Standards
+
+- Use `src/config/app.config.ts` para branding e configurações com fallbacks
+- Nunca hardcode secrets, URLs ou nomes de app no código
+- Um módulo por domínio em `src/<modulo>/`
+- DTOs com `class-validator` e decorators `@ApiProperty` do Swagger
+- Mensagens de erro em chaves i18n (`api.errors.*`, `api.user.*`)
+- Paginação via `PaginationHelper` e `nestjs-typeorm-paginate`
+- Rotas protegidas com `AuthGuard('jwt')` + `RolesGuard` + `@RolesDecorator`
+- Usuário autenticado via `@User()` decorator
+- Enums centralizados em `src/enums/`
+- Feature flags via `FeatureFlagsService.isEnabled()`

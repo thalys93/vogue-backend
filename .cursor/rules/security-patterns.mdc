@@ -1,0 +1,35 @@
+---
+description: Padrões de segurança em controllers
+globs: src/**/*.controller.ts
+alwaysApply: false
+---
+
+# Security Patterns
+
+## Rotas protegidas
+
+```typescript
+@UseGuards(AuthGuard('jwt'), RolesGuard)
+@RolesDecorator(...ADMIN_ROLES)
+```
+
+## Grupos de roles
+
+- `ADMIN_ROLES`: Admin, Developer — operações administrativas
+- `USER_ROLES`: User, Guest — operações de usuário autenticado
+
+## Usuário autenticado
+
+```typescript
+async updateMe(@User() authUser: AuthUser, @Body() dto: UpdateUserDto) {
+  return this.service.update(authUser.id, dto, authUser);
+}
+```
+
+## Rotas públicas
+
+Sem guards. Usar apenas para registro, login e recuperação de senha.
+
+## Storage e uploads
+
+Endpoints de assinatura Cloudinary exigem JWT + `USER_ROLES`.

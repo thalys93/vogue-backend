@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{appName}} — Boas-vindas</title>
+    <style>
+        body {
+            margin: 0;
+            background: #f8fafc;
+            color: #0f172a;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, Helvetica, sans-serif;
+        }
+
+        .container {
+            width: 100%;
+            padding: 24px;
+        }
+
+        .card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .divider {
+            height: 4px;
+            background: linear-gradient(90deg, #f56f42, #f5b042, #fff717);
+        }
+
+        .brand {
+            text-align: center;
+            padding: 20px 16px 8px;
+        }
+
+        .brand-name {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .brand-sub {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .content {
+            padding: 20px 24px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .label {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 12px;
+            margin-bottom: 6px;
+        }
+
+        .code {
+            display: block;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            background: #f1f5f9;
+            padding: 12px 14px;
+            border-radius: 10px;
+            text-align: center;
+            color: #0f172a;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            margin: 0;
+        }
+
+        .hint {
+            margin-top: 14px;
+            color: #475569;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .footer {
+            max-width: 600px;
+            margin: 12px auto 0;
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="divider"></div>
+            <div class="brand">
+                <div class="brand-name">🎉 {{appName}}</div>
+                <div class="brand-sub">Boas-vindas ao {{appName}}</div>
+            </div>
+
+            <div class="content">
+                <p>Seu acesso foi criado com sucesso! Aqui estão suas credenciais:</p>
+
+                <div class="label">Email</div>
+                <span class="code">{{email}}</span>
+
+                <div class="label">Senha temporária</div>
+                <span class="code">{{password}}</span>
+
+                <p class="hint">Por segurança, altere sua senha no primeiro acesso.</p>
+
+                <p style="margin-top: 16px;">Se você não reconhece esta ação, ignore este e‑mail.</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            Mensagem automática — não responda.
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,53 @@
+---
+description: Padrão CRUD para novos módulos NestJS
+globs: src/**/*.ts
+alwaysApply: false
+---
+
+# NestJS CRUD Pattern
+
+Ao criar um novo módulo de domínio, siga esta estrutura:
+
+```
+src/<modulo>/
+├── <modulo>.module.ts
+├── <modulo>.controller.ts
+├── <modulo>.service.ts
+├── entities/
+│   └── <modulo>.entity.ts
+└── dto/
+    ├── create-<modulo>.dto.ts
+    └── update-<modulo>.dto.ts
+```
+
+## Controller
+
+- `@ApiTags`, `@ApiBearerAuth` em rotas protegidas
+- CRUD paths usam `Methods` enum: `create`, `update/:id`, `delete/:id`
+- Listagem com `@PaginationHelper()` para query params
+- Admin routes: `@RolesDecorator(...ADMIN_ROLES)`
+- User routes: `@RolesDecorator(...USER_ROLES)` quando aplicável
+
+## Service
+
+- Injetar `Repository<Entity>` via `@InjectRepository`
+- Usar `NotFoundException` com chaves i18n
+- Paginação: `paginate()` do `nestjs-typeorm-paginate`
+
+## Module
+
+- `TypeOrmModule.forFeature([Entity])`
+- Exportar service quando usado por outros módulos
+- Registrar no `app.module.ts`
+
+## Exemplo de registro
+
+```typescript
+@Module({
+  imports: [TypeOrmModule.forFeature([Product])],
+  controllers: [ProductController],
+  providers: [ProductService],
+  exports: [ProductService],
+})
+export class ProductModule {}
+```
