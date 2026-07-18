@@ -1,46 +1,46 @@
 ---
-description: Padrão CRUD para novos módulos NestJS
+description: CRUD structure and conventions for new NestJS domain modules
 globs: src/**/*.ts
 alwaysApply: false
 ---
 
 # NestJS CRUD Pattern
 
-Ao criar um novo módulo de domínio, siga esta estrutura:
+When creating a new domain module, follow this structure:
 
 ```
-src/<modulo>/
-├── <modulo>.module.ts
-├── <modulo>.controller.ts
-├── <modulo>.service.ts
+src/<module>/
+├── <module>.module.ts
+├── <module>.controller.ts
+├── <module>.service.ts
 ├── entities/
-│   └── <modulo>.entity.ts
+│   └── <module>.entity.ts
 └── dto/
-    ├── create-<modulo>.dto.ts
-    └── update-<modulo>.dto.ts
+    ├── create-<module>.dto.ts
+    └── update-<module>.dto.ts
 ```
 
 ## Controller
 
-- `@ApiTags`, `@ApiBearerAuth` em rotas protegidas
-- CRUD paths usam `Methods` enum: `create`, `update/:id`, `delete/:id`
-- Listagem com `@PaginationHelper()` para query params
+- Use `@ApiTags` and `@ApiBearerAuth` on protected routes
+- CRUD paths use the `Methods` enum: `create`, `update/:id`, `delete/:id`
+- List endpoints use `@PaginationHelper()` for query params
 - Admin routes: `@RolesDecorator(...ADMIN_ROLES)`
-- User routes: `@RolesDecorator(...USER_ROLES)` quando aplicável
+- User routes: `@RolesDecorator(...USER_ROLES)` when applicable
 
 ## Service
 
-- Injetar `Repository<Entity>` via `@InjectRepository`
-- Usar `NotFoundException` com chaves i18n
-- Paginação: `paginate()` do `nestjs-typeorm-paginate`
+- Inject `Repository<Entity>` via `@InjectRepository`
+- Throw `NotFoundException` with i18n keys
+- Pagination: `paginate()` from `nestjs-typeorm-paginate`
 
 ## Module
 
-- `TypeOrmModule.forFeature([Entity])`
-- Exportar service quando usado por outros módulos
-- Registrar no `app.module.ts`
+- Register entities with `TypeOrmModule.forFeature([Entity])`
+- Export the service when other modules depend on it
+- Register the module in `app.module.ts`
 
-## Exemplo de registro
+## Registration example
 
 ```typescript
 @Module({

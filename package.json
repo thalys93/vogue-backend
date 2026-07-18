@@ -2,7 +2,7 @@
   "name": "vogue-backend",
   "version": "1.0.0",
   "description": "NestJS backend template with auth, mail, storage, roles and users",
-  "author": "thalys_dev",
+  "author": "thalys93",
   "private": true,
   "license": "MIT",
   "scripts": {
